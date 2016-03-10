@@ -4,7 +4,7 @@ Tested in [Vagrant](http://vagrantup.com/) on a fresh Ubuntu Lucid32 VM. Running
 
 ## Vagrant setup (optional - only if you want to run the site in a Vagrant VM...)
 
-With Vagrant and the lucid32 base box installed as per [Vagrant's Getting Started docs](http://vagrantup.com/v1/docs/getting-started/index.html):
+With Vagrant and the lucid32 base box installed as per [Vagrant's Getting Started docs](http://vagrantup.com/v1/docs/getting-started/index.html $ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box):
 
     vagrant init lucid32
 
