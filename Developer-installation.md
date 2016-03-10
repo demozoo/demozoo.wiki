@@ -22,6 +22,7 @@ Edit the created Vagrantfile to include these lines (somewhere between `Vagrant:
     config.vm.customize(["modifyvm", :id, "--nictype1", "Am79C973"])
     # Forward port 8000 (the default for Django's dev webserver) to port 8111 on the host
     config.vm.forward_port 8000, 8111
+** I believe this is the correct syntax : config.vm.network "forwarded_port",guest: 8000, host: 8111 **
 
 Start up the VM and SSH in to perform the rest of the installation:
 
