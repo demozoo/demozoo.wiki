@@ -22,7 +22,7 @@ Start up the VM and SSH in to perform the rest of the installation:
 
 ## Install system dependencies
 
-**Note:** If you're a Mac user running OS X Lion or higher, check if your ssh session's character encoding is properly set ''before'' installing the system dependencies. [wiki:DeveloperInstallationCharacterEncoding Here's how...]
+**Note:** If you're a Mac user running OS X Lion or higher, check if your ssh session's character encoding is properly set ''before'' installing the system dependencies. [Here's how...](https://github.com/demozoo/demozoo/wiki/Developer-installation-character-encoding)
 
     sudo apt-get update
     sudo apt-get install build-essential -y
