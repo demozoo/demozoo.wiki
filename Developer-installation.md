@@ -4,7 +4,15 @@ Tested in [Vagrant](http://vagrantup.com/) on a fresh Ubuntu Lucid32 VM. Running
 
 ## Vagrant setup (optional - only if you want to run the site in a Vagrant VM...)
 
-With Vagrant and the lucid32 base box installed as per [Vagrant's Getting Started docs](http://vagrantup.com/v1/docs/getting-started/index.html $ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box):
+**Note: This is probably outdated, but better than nothing :-)**
+
+Tested in [Vagrant](http://vagrantup.com/) on a fresh Ubuntu Lucid32 VM. Running the site in a VM is not a particular recommendation (although it could be useful, especially on Windows) - it's just to ensure that these instructions can be reproduced consistently. Obviously, the further your computer is from a stock Ubuntu box, the more deviations you'll have to make from these steps...
+
+## Vagrant setup (optional - only if you want to run the site in a Vagrant VM...)
+
+Follow the [Vagrant's Getting Started docs](http://vagrantup.com/v1/docs/getting-started/index.html]
+($ vagrant box add lucid32 http://files.vagrantup.com/lucid32.box might come in hand :) )
+With Vagrant and the lucid32 base box installed:
 
     vagrant init lucid32
 
