@@ -66,8 +66,6 @@ and paste the output into the 'Add SSH Key' form on https://github.com/settings/
 
 ## Check out the source from Git
 
-    mkdir demozoo
-    cd demozoo
     git clone git@github.com:gasman/demozoo.git
     cp local_settings.py.example local_settings.py
 
