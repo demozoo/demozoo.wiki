@@ -22,9 +22,9 @@ If you already have a file called `id_rsa.pub` or `id_dsa.pub`, you can skip thi
 
 and paste the output into an email to Gasman, who will add it to the list of keys that can log in. You should then be able to run:
 
-    ssh backups@www1.demozoo.org
+    sftp backups@www3.demozoo.org
 
-and get a message saying "This account is restricted by rssh." If you get a password prompt instead, it hasn't worked...
+and (probably after an 'are you sure?' prompt) get an `sftp>` prompt. Exit this with `exit`...
 
 # Create a folder to store the backups
 
@@ -39,6 +39,6 @@ The 'chmod' line sets permissions on the file to yourself only. Particularly rel
 
 This will open up a file (creating it if it doesn't exist already) defining a list of commands to be run at specified times. Add the following line at the bottom:
 
-    22 3 * * 6 scp -q backups@www1.demozoo.org:/home/demozoo/demozoo/data/demozoo.sql.gz ~/demozoo-backups/demozoo-`date +\%Y-\%m-\%d`.sql.gz
+    30 3 * * 6 echo "get demozoo.sql.gz /home/demozoobackups/demozoo-backups/demozoo-`date +\%Y-\%m-\%d`.sql.gz" | sftp -q backups@www3.demozoo.org > /dev/null
 
 The 30 3 * * 6 means "At 03:30 on the 6th day of the week (Saturday), regardless of what day of the month or what month it is, run this command". Feel free to adjust the timings so that we're not all hitting the server at the same moment.
