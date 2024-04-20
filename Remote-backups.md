@@ -39,6 +39,6 @@ The 'chmod' line sets permissions on the file to yourself only. Particularly rel
 
 This will open up a file (creating it if it doesn't exist already) defining a list of commands to be run at specified times. Add the following line at the bottom:
 
-    30 3 * * 6 echo "get demozoo.sql.gz /home/demozoobackups/demozoo-backups/demozoo-`date +\%Y-\%m-\%d`.sql.gz" | sftp -q backups@www3.demozoo.org > /dev/null
+    30 3 * * 6 echo "get demozoo/demozoo.sql.gz /home/demozoobackups/demozoo-backups/demozoo-`date +\%Y-\%m-\%d`.sql.gz" | sftp -q backups@www3.demozoo.org > /dev/null
 
 The 30 3 * * 6 means "At 03:30 on the 6th day of the week (Saturday), regardless of what day of the month or what month it is, run this command". Feel free to adjust the timings so that we're not all hitting the server at the same moment.
