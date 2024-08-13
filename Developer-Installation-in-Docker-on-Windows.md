@@ -51,8 +51,47 @@ Ensure that you are running a recent, up to date version of Windows 10/11 with t
 
 ## Troubleshooting
 
+### Automatic CRLF conversion
+If the `$ docker compose up` step ends up with a faulty `demozoo-web` container that refers to missing `/home/demozoo` locations or invalid `python\r` commands, your setup is very likely automatically converting how the project's files store their new lines (e.g. enter/return).
 
-[0]: #
+Run the following command in Powershell to verify:
+
+```shell
+git config -l --show-origin
+```
+
+This will give you a listing of all your git config settings and crucially, in what location they are stored. Be on the lookout for this:
+
+```yaml
+core.autocrlf=true
+```
+
+This okays your machine to automatically convert files saved with new lines stored in the non-Windows way (LF), to the Windows way (CRLF). That's fine if you are exclusively working on files on Windows, but Docker is *not* Windows.  
+
+Open a text editor and edit gitconfig files containing the above, changing it to:
+
+```yaml
+[core]
+  autocrlf = false
+  eol = lf
+```
+
+You should delete your current Demozoo project folder and check out the Demozoo GitHub repository again for good measure.
+
+### Postgres
+If the `$ docker compose up` step ends up with a faulty `demozoo-db` container, complaining about rights and 
+socket problems, it is very likely that your chosen project location has file and/or user rights settings that do no sit well with postgres.
+
+A workaround would be to comment line 36 in the `docker-compose.yml` file, like so:
+
+```yaml
+# - ./.docker/db/pgdata:/var/lib/postgresql/data
+```
+
+This will store the database directory _inside_ the docker container instead of on the host files system.
+
+
+[0]: https://github.com/demozoo/demozoo/blob/main/README.md
 [1]: https://git-scm.com/download/win
 [2]: https://nodejs.org/
 [3]: https://www.docker.com/products/docker-desktop/
