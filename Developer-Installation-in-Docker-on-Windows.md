@@ -12,7 +12,7 @@ Ensure that you are running a recent, up to date version of Windows 10/11 with t
 
 ## Installation steps
 1. Start up Docker Desktop
-2. Open Powershell and go to your preferred projects folder. This document assumes `c:\Users\YourNameHere\dev\web\` is your target location.
+2. Open Powershell and go to your preferred projects folder. This document assumes `c:\Users\YourNameHere\dev\web\` is your target location:
 
    ```shell
    cd c:\Users\YourNameHere\dev\web\
@@ -27,7 +27,7 @@ Ensure that you are running a recent, up to date version of Windows 10/11 with t
    ```shell
    cd demozoo
    ```
-4. Create copies of the `.env.example` files required for Demozoo and its Docker to function:
+4. Create copies of the `.env.example` files required for Demozoo and its Docker containers to function:
 
    ```shell
    cp .env.example .env
